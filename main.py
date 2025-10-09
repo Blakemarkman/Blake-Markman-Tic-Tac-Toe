@@ -1,11 +1,11 @@
 from game import TicTacToeGame
-from player import Player
+from player import Player, AIRandomPlayer
 
 def main():
-  game = TicTacToeGame
+  game = TicTacToeGame()
   players = [
      Player("X"),
-     Player("O")
+     AIRandomPlayer("O")
   ]
 
   print("TIC-TAC-TOE!")
@@ -19,7 +19,8 @@ def main():
         if game.check_win(player.mark):
             print("---------------------")
             print(f"Player {player.mark} Wins")
-            print("---------------------")
+            print("Lets Play Again!")
+            game.reset_board()
             break
 
 main()
