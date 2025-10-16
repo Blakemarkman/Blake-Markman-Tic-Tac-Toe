@@ -1,14 +1,39 @@
 from game import TicTacToeGame
-from player import Player, AIRandomPlayer
+from player import Player, AIRandomPlayer, PeekAheadAIPlayer
+
+BANNER = r"""
+        ,----,                                  ,----,                                   ,----,                   
+      ,/   .`|                                ,/   .`|                                 ,/   .`|                   
+    ,`   .'  :                              ,`   .'  :                               ,`   .'  :                   
+  ;    ;     / ,--,                       ;    ;     /                             ;    ;     /                   
+.'___,/    ,',--.'|                     .'___,/    ,'                            .'___,/    ,'  ,---.             
+|    :     | |  |,                      |    :     |                             |    :     |  '   ,'\            
+;    |.';  ; `--'_       ,---.          ;    |.';  ;  ,--.--.     ,---.          ;    |.';  ; /   /   |   ,---.   
+`----'  |  | ,' ,'|     /     \         `----'  |  | /       \   /     \         `----'  |  |.   ; ,. :  /     \  
+    '   :  ; '  | |    /    / '             '   :  ;.--.  .-. | /    / '             '   :  ;'   | |: : /    /  | 
+    |   |  ' |  | :   .    ' /              |   |  ' \__\/: . ..    ' /              |   |  ''   | .; :.    ' / | 
+    '   :  | '  : |__ '   ; :__             '   :  | ," .--.; |'   ; :__             '   :  ||   :    |'   ;   /| 
+    ;   |.'  |  | '.'|'   | '.'|            ;   |.' /  /  ,.  |'   | '.'|            ;   |.'  \   \  / '   |  / | 
+    '---'    ;  :    ;|   :    :            '---'  ;  :   .'   \   :    :            '---'     `----'  |   :    | 
+             |  ,   /  \   \  /                    |  ,     .-./\   \  /                                \   \  /  
+              ---`-'    `----'                      `--`---'     `----'                                  `----'   
+                                                                                                                  
+"""
+
 
 def main():
+  print(BANNER)
+  print("-------------------------------------------------------------------------------------------------------------------")
+  print("TIC * TAC * TOE!")
+  print("Let's Play!")
+  print("-------------------------------------------------------------------------------------------------------------------")
+  
   game = TicTacToeGame()
   players = [
      Player("X"),
-     AIRandomPlayer("O")
+     PeekAheadAIPlayer("O")
   ]
 
-  print("TIC-TAC-TOE!")
   while True:
     for player in players:
         print("input next move in col, row (Ex: 1,0)")
@@ -22,5 +47,12 @@ def main():
             print("Lets Play Again!")
             game.reset_board()
             break
+        if game.check_tie():
+            print("---------------------")
+            print("Cats game! No one Wins!!")
+            print("Lets Play Again!")
+            game.reset_board()
+            break
 
 main()
+
